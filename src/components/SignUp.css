@@ -1,0 +1,246 @@
+/* ── SignUp Page ─────────────────────────────────────── */
+.signup-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  padding: 2rem 0;
+}
+
+.signup-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.signup-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.35;
+}
+
+.signup-orb.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--primary);
+  top: -120px;
+  right: -80px;
+  animation: float 9s ease-in-out infinite alternate;
+}
+
+.signup-orb.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent);
+  bottom: -160px;
+  left: -100px;
+  animation: float 12s ease-in-out infinite alternate-reverse;
+}
+
+.signup-orb.orb-3 {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float 7s ease-in-out infinite;
+  opacity: 0.15;
+}
+
+/* ── Container ──────────────────────────────────────── */
+.signup-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.signup-content {
+  width: 100%;
+  animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ── Logo ───────────────────────────────────────────── */
+.signup-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  margin-bottom: 2rem;
+}
+
+/* ── Card ───────────────────────────────────────────── */
+.signup-card {
+  padding: 2.5rem;
+  width: 100%;
+}
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.signup-header h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+.signup-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Name Row ───────────────────────────────────────── */
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Password Strength ──────────────────────────────── */
+.strength-wrapper {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 5px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.4s ease;
+}
+
+.strength-bar.active-weak   { background: #ef4444; }
+.strength-bar.active-fair   { background: #f59e0b; }
+.strength-bar.active-good   { background: #3b82f6; }
+.strength-bar.active-strong { background: var(--accent); }
+
+.strength-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  transition: color 0.4s;
+}
+
+.strength-label.weak   { color: #ef4444; }
+.strength-label.fair   { color: #f59e0b; }
+.strength-label.good   { color: #3b82f6; }
+.strength-label.strong { color: var(--accent); }
+
+/* ── Terms ──────────────────────────────────────────── */
+.terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.terms-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-light);
+  margin-top: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-row label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+/* ── Submit Button ──────────────────────────────────── */
+.signup-btn {
+  justify-content: center;
+  padding: 0.875rem;
+}
+
+/* ── Footer ─────────────────────────────────────────── */
+.signup-footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ── Reuse from SignIn (already global, kept here for safety) */
+.form-group        { margin-bottom: 1.5rem; }
+.form-group label  { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; color: var(--text-main); }
+
+.input-wrapper            { position: relative; display: flex; align-items: center; }
+.input-icon               { position: absolute; left: 1rem; color: var(--text-muted); }
+.input-wrapper input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  background: rgba(15, 16, 21, 0.5);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.input-wrapper input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  background: rgba(15, 16, 21, 0.8);
+}
+.input-wrapper input::placeholder { color: rgba(148, 163, 184, 0.5); }
+
+.btn-block { width: 100%; margin-top: 1rem; }
+
+.divider { display: flex; align-items: center; margin: 1.5rem 0; color: var(--text-muted); font-size: 0.85rem; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--glass-border); }
+.divider span { padding: 0 1rem; }
+
+.social-login { display: flex; gap: 1rem; }
+.social-btn   { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 500; padding: 0.75rem; margin-top: 0; }
+.social-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+.primary-link         { color: var(--primary-light); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+.primary-link:hover   { color: var(--primary); text-decoration: underline; }
+
+/* ── Password Toggle ───────────────────────────────── */
+.toggle-pw {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+.toggle-pw:hover {
+  color: var(--primary-light);
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 520px) {
+  .signup-card   { padding: 1.75rem 1.25rem; }
+  .name-row      { grid-template-columns: 1fr; }
+  .social-login  { flex-direction: column; }
+}
